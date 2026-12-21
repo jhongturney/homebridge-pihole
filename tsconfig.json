@@ -2,8 +2,10 @@
 	"compilerOptions": {
 		"target": "ES2023",
 		"module": "commonjs",
+		"types": ["node", "jest"],
+		"skipLibCheck": true,
 		"lib": ["ES2022"],
-		"sourceMap": true,
+		"sourceMap": false,
 		"rootDir": "src",
 		"noImplicitAny": true,
 		"outDir": "dist",
@@ -11,5 +13,6 @@
 		"esModuleInterop": true,
 		"forceConsistentCasingInFileNames": true
 	},
-	"include": ["src"]
+	"include": ["src"],
+	"exclude": ["src/**/*.test.ts"]
 }

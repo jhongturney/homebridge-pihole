@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "fs/promises";
+import { readFile, writeFile, chmod } from "fs/promises";
 import { Logger } from "homebridge";
 import { join } from "path";
 import { Agent, Dispatcher, request } from "undici";
@@ -72,11 +72,7 @@ export class PiholeClient {
 	): Promise<PiholeResponse<Res>> {
 		const url = `${this.baseUrl}${path}`;
 
-		this.logInfo("Request", {
-			method,
-			body,
-			url,
-		});
+		this.logInfo("Request", method, path);
 
 		const response = await request(url, {
 			method,
@@ -89,22 +85,16 @@ export class PiholeClient {
 			},
 		});
 
-		const responseBody = await response.body.json();
+		const responseBody = await response.body.json().catch(() => { throw new Error("Invalid response"); });
 
-		this.logInfo("Response", {
-			method,
-			body,
-			responseBody,
-			response: { ...response, body: {} },
-			url,
-		});
+		this.logInfo("Response", method, path, response.statusCode);
 
 		if (typeof responseBody !== "object" || responseBody === null) {
-			throw new Error("Invalid response", { cause: JSON.stringify({ response, responseBody }) });
+			throw new Error("Invalid response");
 		}
 
 		if (throwOnError && "error" in responseBody) {
-			throw new Error("Api Error", { cause: JSON.stringify({ response, responseBody }) });
+			throw new Error("Api Error");
 		}
 
 		return { body: responseBody as Res, response };
@@ -116,6 +106,7 @@ export class PiholeClient {
 		}
 
 		try {
+			await chmod(this.options.sessionPath, 0o600);
 			const data = await readFile(this.options.sessionPath, "utf-8");
 			const session = JSON.parse(data);
 
@@ -127,7 +118,7 @@ export class PiholeClient {
 			if (typeof e === "object" && e !== null && "code" in e && e.code === "ENOENT") {
 				this.logInfo("Session not found on disk");
 			} else {
-				this.logError("Failed to load session", e);
+				this.logError("Failed to load session");
 			}
 		}
 	}
@@ -138,11 +129,11 @@ export class PiholeClient {
 		}
 
 		try {
-			await writeFile(this.options.sessionPath, JSON.stringify(session), "utf-8");
+			await writeFile(this.options.sessionPath, JSON.stringify(session), { mode: 0o600 });
 
 			this.logInfo("Session saved to disk");
 		} catch (e) {
-			this.logError("Failed to save session", e);
+			this.logError("Failed to save session");
 		}
 	}
 
@@ -163,7 +154,7 @@ export class PiholeClient {
 			});
 
 			if (!body.session.valid) {
-				throw new Error("Auth not valid", { cause: JSON.stringify({ body, response }) });
+				throw new Error("Auth not valid");
 			}
 
 			this.session = body.session;

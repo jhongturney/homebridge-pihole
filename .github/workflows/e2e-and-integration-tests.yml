@@ -15,28 +15,30 @@ jobs:
     name: Test integration (Node ${{ inputs.node-version }}, Homebridge ${{ inputs.hb-version }})
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: ${{ inputs.node-version }}
-      - run: npm install
+      - run: npm ci
       - run: npm run build
+      - run: npm install --no-save homebridge@${{ inputs.hb-version }}
+      - run: npm run test:compat
       - name: test script homebridge
         run: ./test-configuration/test.sh
         shell: bash
         env:
-          HOMEBRIDGE_VERSION: ${{ matrix.homebridge-version }}
+          HOMEBRIDGE_VERSION: ${{ inputs.hb-version }}
   e2e-tests:
     name: Test e2e (Node ${{ inputs.node-version }}, Homebridge ${{ inputs.hb-version }})
     runs-on: ubuntu-latest
     env:
       PIHOLE_IMAGE: pihole/pihole:latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: ${{ inputs.node-version }}
-      - run: npm install
+      - run: npm ci
       - run: npm run build
       - name: Install Homebridge
         run: npm install homebridge@${{ inputs.hb-version }} --no-save

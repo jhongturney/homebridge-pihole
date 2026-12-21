@@ -107,13 +107,13 @@ class PiholeSwitch implements AccessoryPlugin {
 		} = response;
 
 		if (this.logLevel >= LogLevel.INFO) {
-			this.log.info(JSON.stringify({ ...response, response: { ...response.response, body: {} } }));
+			this.log.info("Pi-hole blocking status received");
 		}
 
 		if (blocking === "disabled" || blocking === "enabled") {
 			return reversed ? blocking === "disabled" : blocking === "enabled";
 		} else {
-			throw new Error("Invalid status", { cause: { blocking } });
+			throw new Error("Invalid status");
 		}
 	}
 }

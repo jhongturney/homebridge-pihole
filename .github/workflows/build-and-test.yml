@@ -12,18 +12,18 @@ jobs:
     name: Build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: ${{ inputs.node-version }}
-      - run: npm install
+      - run: npm ci
       - run: npm run build
   e2e-and-integration-tests:
     needs: build
     strategy:
       fail-fast: false
       matrix:
-        hb-version: ["latest", "^2.0.0-beta"]
+        hb-version: ["2.5.0", "^2.5.0"]
         include:
           - node-version: ${{ inputs.node-version }}
     name: Launch e2e and integration tests
@@ -36,10 +36,10 @@ jobs:
     name: PiholeClient Tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: ${{ inputs.node-version }}
-      - run: npm install
+      - run: npm ci
       - name: Run PiholeClient Tests
         run: npm run test:jest

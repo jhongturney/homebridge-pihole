@@ -78,9 +78,11 @@ describe("PiholeClient", () => {
 
 		expect(response.body.blocking).toBe("enabled");
 		expect(mockLogger.info).toHaveBeenCalledWith(
-			expect.stringContaining("Request"),
-			expect.anything(),
+			"Request", "POST", "/auth",
 		);
+		const logs = JSON.stringify([mockLogger.info, mockLogger.error].map(fn => (fn as jest.Mock).mock.calls));
+		expect(logs).not.toContain(auth);
+		expect(logs).not.toContain("test-sid");
 	});
 
 	it("should persist session to disk if configured", async () => {
@@ -100,7 +102,7 @@ describe("PiholeClient", () => {
 		expect(fs.writeFile).toHaveBeenCalledWith(
 			sessionPath,
 			expect.stringContaining("new-sid"),
-			"utf-8",
+			{ mode: 0o600 },
 		);
 	});
 
@@ -120,6 +122,7 @@ describe("PiholeClient", () => {
 
 		await client.getBlocking();
 
+		expect(fs.chmod).toHaveBeenCalledWith(sessionPath, 0o600);
 		expect(fs.readFile).toHaveBeenCalledWith(sessionPath, "utf-8");
 		expect(mockLogger.info).toHaveBeenCalledWith(
 			expect.stringContaining("Session loaded from disk"),
@@ -233,7 +236,6 @@ describe("PiholeClient", () => {
 
 		expect(mockLogger.error).toHaveBeenCalledWith(
 			expect.stringContaining("Failed to load session"),
-			expect.any(Error),
 		);
 	});
 
@@ -279,7 +281,6 @@ describe("PiholeClient", () => {
 
 		expect(mockLogger.error).toHaveBeenCalledWith(
 			expect.stringContaining("Failed to save session"),
-			expect.any(Error),
 		);
 	});
 
@@ -601,7 +602,7 @@ describe("PiholeClient", () => {
 		expect(fs.writeFile).toHaveBeenCalledWith(
 			sessionPath,
 			expect.stringContaining("new-sid"),
-			"utf-8",
+			{ mode: 0o600 },
 		);
 	});
 

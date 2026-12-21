@@ -1,25 +1,8 @@
-# Homebridge Pi-hole [![verified-by-homebridge](https://badgen.net/badge/homebridge/verified/purple)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins)
+# Homebridge Pi-hole
 
-[![npm](https://img.shields.io/npm/v/homebridge-pihole.svg)](https://www.npmjs.com/package/homebridge-pihole)
-[![npm](https://img.shields.io/npm/dt/homebridge-pihole.svg)](https://www.npmjs.com/package/homebridge-pihole)
-[![Codacy Badge](https://api.codacy.com/project/badge/Grade/8bf5a87dc8a84df6a15deb699d43ee2b)](https://www.codacy.com/manual/arendruni/homebridge-pihole)
-[![Build Status](https://github.com/arendruni/homebridge-pihole/workflows/Main/badge.svg?branch=master)](https://github.com/arendruni/homebridge-pihole/actions?query=workflow%3AMain)
-[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+This fork of [arendruni/homebridge-pihole](https://github.com/arendruni/homebridge-pihole) targets Pi-hole 6, Homebridge 2.5 or later in the 2.x series, and Node.js 22.12+, 24 or 26.
 
-[Pi-hole](https://github.com/pi-hole/pi-hole) plugin for Homebridge.
-This plugin publishes a virtual switch that disables Pi-hole, making it easier to temporarily turn off the ad-blocker. Supports SSL connections and can be configured with a timer to turn Pi-hole back on.
-
-## Requirements
-
-- [Homebridge](https://github.com/nfarina/homebridge) - _HomeKit support for the impatient_
-- [Pi-hole](https://github.com/pi-hole/pi-hole) - _A black hole for Internet advertisements_
-
-## Installation
-
-1. Install this plugin `npm install -g homebridge-pihole`
-2. Update your configuration file. See sample-config.json in this repository for a sample.
-
-See the Pi-hole [installation section](https://github.com/pi-hole/pi-hole#one-step-automated-install) for more details.
+Download the plugin tarball from [Releases](https://github.com/jhongturney/homebridge-pihole/releases). Install it in the Homebridge environment with `npm install -g ./homebridge-pihole-1.2.0.tgz` and restart Homebridge. Existing configurations keep the `Pihole` accessory name. Use a Pi-hole app password and HTTPS when connecting over a network.
 
 ## Configuration
 
@@ -36,7 +19,7 @@ There are the following options:
 - `time` How long Pi-hole will be disabled, in seconds, default is 0 that means permanently disabled.
 - `reversed` When set to `true` reverse the status of Pi-hole. When Pi-hole is _off_ the plugin will be set to _on_ and when Pi-hole is _on_ the plugin will be set to _off_. Default is `false`.
 - `persistSession` If the session should be persisted to disk. Default is `false`.
-- `logLevel` Logging level, three different levels: 0: logging disabled, 1: logs only HTTP errors, 2: logs each HTTP response. Default is set to 1.
+- `logLevel` Logging level, three different levels: 0: logging disabled, 1: logs only HTTP errors, 2: logs HTTP methods, API endpoints and status codes. The UI defaults to 1.
 
 ### Device Information
 
