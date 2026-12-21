@@ -1,8 +1,8 @@
 # Homebridge Pi-hole · @jhongturney
 
-This fork of [arendruni/homebridge-pihole](https://github.com/arendruni/homebridge-pihole) targets Pi-hole 6, Homebridge 2.5 or later in the 2.x series, and Node.js 22.12+, 24 or 26.
+This fork of [arendruni/homebridge-pihole](https://github.com/arendruni/homebridge-pihole) targets Pi-hole 6, Homebridge 2.5 or later in the 2.x series, and Node.js 22.19+, 24 or 26.
 
-Download the plugin tarball from [Releases](https://github.com/jhongturney/homebridge-pihole/releases). Install it in the Homebridge environment with `npm install -g ./homebridge-pihole-1.2.1.tgz` and restart Homebridge. Existing configurations keep the `Pihole` accessory name. Use a Pi-hole app password and HTTPS when connecting over a network.
+Download the plugin tarball from [Releases](https://github.com/jhongturney/homebridge-pihole/releases). Install it in the Homebridge environment with `npm install -g ./homebridge-pihole-1.2.2.tgz` and restart Homebridge. Existing configurations keep the `Pihole` accessory name. Use a Pi-hole app password and HTTPS when connecting over a network.
 
 ## Configuration
 
@@ -48,4 +48,4 @@ This error occurs when the maximum number of Pi-hole API sessions is reached. By
 
 ## Development
 
-Use a current Node 22 patch (22.22.1 or later), Node 24 or Node 26 for development. The installed plugin still supports Node 22.12+. Run `npm ci`, `npm run check:deps`, `npm run lint` and `npm run build`. Run `npm run test:unit` and `npm run test:compat` without hardware. The full `npm test` also runs the Pi-hole integration tests and requires a running Docker daemon.
+Use a current Node 22 patch (22.22.1 or later), Node 24 or Node 26 for development. The installed plugin still supports Node 22.19+. Run `npm ci`, `npm run check:deps`, `npm run lint` and `npm run build`. Run `npm run test:unit` and `npm run test:compat` without hardware. The full `npm test` also runs the Pi-hole integration tests and requires a running Docker daemon.
