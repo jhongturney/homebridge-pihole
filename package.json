@@ -50,7 +50,7 @@
 		"jest": "^30.2.0",
 		"lint-staged": "^15.4.1",
 		"prettier": "^3.5.2",
-		"testcontainers": "^11.11.0",
+		"testcontainers": "^12.2.3",
 		"ts-jest": "^29.4.6",
 		"typescript": "^5"
 	},
