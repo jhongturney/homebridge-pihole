@@ -1,8 +1,8 @@
-# Homebridge Pi-hole
+# Homebridge Pi-hole · @jhongturney
 
 This fork of [arendruni/homebridge-pihole](https://github.com/arendruni/homebridge-pihole) targets Pi-hole 6, Homebridge 2.5 or later in the 2.x series, and Node.js 22.12+, 24 or 26.
 
-Download the plugin tarball from [Releases](https://github.com/jhongturney/homebridge-pihole/releases). Install it in the Homebridge environment with `npm install -g ./homebridge-pihole-1.2.0.tgz` and restart Homebridge. Existing configurations keep the `Pihole` accessory name. Use a Pi-hole app password and HTTPS when connecting over a network.
+Download the plugin tarball from [Releases](https://github.com/jhongturney/homebridge-pihole/releases). Install it in the Homebridge environment with `npm install -g ./homebridge-pihole-1.2.1.tgz` and restart Homebridge. Existing configurations keep the `Pihole` accessory name. Use a Pi-hole app password and HTTPS when connecting over a network.
 
 ## Configuration
 

@@ -1,8 +1,8 @@
 {
 	"name": "homebridge-pihole",
-	"displayName": "Pi-hole",
-	"version": "1.2.0",
-	"description": "Pi-hole Switch for Homebridge: https://github.com/nfarina/homebridge",
+	"displayName": "Pi-hole · @jhongturney",
+	"version": "1.2.1",
+	"description": "Pi-hole blocking switch for Homebridge. Fork maintained by @jhongturney.",
 	"main": "dist/index.js",
 	"scripts": {
 		"build": "npm run clean && tsc",
@@ -65,5 +65,11 @@
 	"files": [
 		"dist/*.js",
 		"config.schema.json"
+	],
+	"maintainers": [
+		{
+			"name": "jhongturney",
+			"url": "https://github.com/jhongturney"
+		}
 	]
 }
