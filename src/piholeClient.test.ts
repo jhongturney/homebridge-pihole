@@ -1,18 +1,19 @@
-import { MockAgent, setGlobalDispatcher } from "undici";
+import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from "vitest";
+import { getGlobalDispatcher, MockAgent, setGlobalDispatcher } from "undici";
 import { PiholeClient } from "./piholeClient";
 import { LogLevel } from "./types";
 import { Logger } from "homebridge";
 import * as fs from "fs/promises";
 
 // Mock fs/promises
-jest.mock("fs/promises");
+vi.mock("fs/promises", () => ({ readFile: vi.fn(), writeFile: vi.fn(), chmod: vi.fn() }));
 
 const mockLogger = {
-	info: jest.fn(),
-	error: jest.fn(),
-	warn: jest.fn(),
-	debug: jest.fn(),
-	log: jest.fn(),
+	info: vi.fn(),
+	error: vi.fn(),
+	warn: vi.fn(),
+	debug: vi.fn(),
+	log: vi.fn(),
 } as unknown as Logger;
 
 // Helper to create a standard ENOENT error
@@ -54,6 +55,11 @@ const mockBlockingResponse = (
 
 describe("PiholeClient", () => {
 	let mockAgent: MockAgent;
+	const original = getGlobalDispatcher();
+	afterEach(async () => {
+		setGlobalDispatcher(original);
+		await mockAgent.close();
+	});
 	const baseUrl = "http://localhost";
 	const auth = "test-auth-token";
 
@@ -61,7 +67,7 @@ describe("PiholeClient", () => {
 		mockAgent = new MockAgent();
 		mockAgent.disableNetConnect();
 		setGlobalDispatcher(mockAgent);
-		jest.clearAllMocks();
+		vi.resetAllMocks();
 	});
 
 	it("should authenticate and get blocking status", async () => {
@@ -80,7 +86,7 @@ describe("PiholeClient", () => {
 		expect(mockLogger.info).toHaveBeenCalledWith(
 			"Request", "POST", "/auth",
 		);
-		const logs = JSON.stringify([mockLogger.info, mockLogger.error].map(fn => (fn as jest.Mock).mock.calls));
+		const logs = JSON.stringify([mockLogger.info, mockLogger.error].map(fn => (fn as Mock).mock.calls));
 		expect(logs).not.toContain(auth);
 		expect(logs).not.toContain("test-sid");
 	});
@@ -93,7 +99,7 @@ describe("PiholeClient", () => {
 		);
 
 		const mockPool = mockAgent.get(baseUrl);
-		(fs.readFile as jest.Mock).mockRejectedValue(createEnoentError());
+		(fs.readFile as Mock).mockRejectedValue(createEnoentError());
 		mockAuthLoginFlow(mockPool, auth, "new-sid");
 		mockBlockingResponse(mockPool, "GET", { blocking: "disabled" });
 
@@ -116,7 +122,7 @@ describe("PiholeClient", () => {
 		);
 
 		const mockPool = mockAgent.get(baseUrl);
-		(fs.readFile as jest.Mock).mockResolvedValue(JSON.stringify(savedSession));
+		(fs.readFile as Mock).mockResolvedValue(JSON.stringify(savedSession));
 		mockValidAuthSession(mockPool, "saved-sid");
 		mockBlockingResponse(mockPool, "GET", { blocking: "enabled" });
 
@@ -220,7 +226,7 @@ describe("PiholeClient", () => {
 		);
 
 		// Mock fs.readFile to fail with permission error
-		(fs.readFile as jest.Mock).mockRejectedValue(new Error("EACCES"));
+		(fs.readFile as Mock).mockRejectedValue(new Error("EACCES"));
 
 		const mockPool = mockAgent.get(baseUrl);
 		// Should proceed to normal auth flow
@@ -257,7 +263,7 @@ describe("PiholeClient", () => {
 		// Mock fs.readFile to fail (no session)
 		const enoentError = new Error("ENOENT");
 		Object.assign(enoentError, { code: "ENOENT" });
-		(fs.readFile as jest.Mock).mockRejectedValue(enoentError);
+		(fs.readFile as Mock).mockRejectedValue(enoentError);
 
 		// Mock Auth Challenge
 		mockPool
@@ -275,7 +281,7 @@ describe("PiholeClient", () => {
 			.reply(200, { blocking: "enabled" });
 
 		// Mock fs.writeFile to fail
-		(fs.writeFile as jest.Mock).mockRejectedValue(new Error("EACCES"));
+		(fs.writeFile as Mock).mockRejectedValue(new Error("EACCES"));
 
 		await client.getBlocking();
 
@@ -391,7 +397,7 @@ describe("PiholeClient", () => {
 		const mockPool = mockAgent.get("http://localhost");
 
 		// Mock fs.readFile to return session without sid
-		(fs.readFile as jest.Mock).mockResolvedValue(JSON.stringify({ valid: true }));
+		(fs.readFile as Mock).mockResolvedValue(JSON.stringify({ valid: true }));
 
 		// Mock Auth Challenge
 		mockPool
@@ -490,7 +496,7 @@ describe("PiholeClient", () => {
 		// Mock fs.readFile to fail (no session)
 		const enoentError = new Error("ENOENT");
 		Object.assign(enoentError, { code: "ENOENT" });
-		(fs.readFile as jest.Mock).mockRejectedValue(enoentError);
+		(fs.readFile as Mock).mockRejectedValue(enoentError);
 
 		// Mock Auth Challenge
 		mockPool
@@ -508,7 +514,7 @@ describe("PiholeClient", () => {
 			.reply(200, { blocking: "enabled" });
 
 		// Mock fs.writeFile to fail
-		(fs.writeFile as jest.Mock).mockRejectedValue(new Error("EACCES"));
+		(fs.writeFile as Mock).mockRejectedValue(new Error("EACCES"));
 
 		await client.getBlocking();
 
@@ -584,7 +590,7 @@ describe("PiholeClient", () => {
 		);
 
 		const mockPool = mockAgent.get(baseUrl);
-		(fs.readFile as jest.Mock).mockResolvedValue(JSON.stringify(savedSession));
+		(fs.readFile as Mock).mockResolvedValue(JSON.stringify(savedSession));
 
 		// Session is now invalid (expired)
 		mockPool
@@ -614,7 +620,7 @@ describe("PiholeClient", () => {
 		);
 
 		const mockPool = mockAgent.get(baseUrl);
-		(fs.readFile as jest.Mock).mockResolvedValue("null");
+		(fs.readFile as Mock).mockResolvedValue("null");
 
 		mockAuthLoginFlow(mockPool, auth, "new-sid");
 		mockBlockingResponse(mockPool, "GET", { blocking: "enabled" });
@@ -703,7 +709,7 @@ describe("PiholeClient", () => {
 		);
 
 		const mockPool = mockAgent.get(baseUrl);
-		(fs.readFile as jest.Mock).mockRejectedValue(new Error("Permission denied"));
+		(fs.readFile as Mock).mockRejectedValue(new Error("Permission denied"));
 		mockValidAuthSession(mockPool);
 		mockBlockingResponse(mockPool, "GET", { blocking: "enabled" });
 

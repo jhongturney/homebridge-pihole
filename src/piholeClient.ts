@@ -132,7 +132,7 @@ export class PiholeClient {
 			await writeFile(this.options.sessionPath, JSON.stringify(session), { mode: 0o600 });
 
 			this.logInfo("Session saved to disk");
-		} catch (e) {
+		} catch {
 			this.logError("Failed to save session");
 		}
 	}
@@ -149,7 +149,7 @@ export class PiholeClient {
 				throw new Error("Auth is required");
 			}
 
-			const { body, response } = await this.makeRequest<SessionResponse>("POST", "/auth", {
+			const { body } = await this.makeRequest<SessionResponse>("POST", "/auth", {
 				password: this.options.auth,
 			});
 

@@ -17,6 +17,8 @@ jobs:
         with:
           node-version: ${{ inputs.node-version }}
       - run: npm ci
+      - run: npm run check:deps
+      - run: npm run lint
       - run: npm run build
   e2e-and-integration-tests:
     needs: build
@@ -42,4 +44,4 @@ jobs:
           node-version: ${{ inputs.node-version }}
       - run: npm ci
       - name: Run PiholeClient Tests
-        run: npm run test:jest
+        run: npm run test:unit

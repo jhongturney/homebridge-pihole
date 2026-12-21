@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { ChildProcess, spawn } from "child_process";
 import * as fs from "fs";
 import * as path from "path";
@@ -6,7 +7,7 @@ import { GenericContainer, StartedTestContainer, Wait } from "testcontainers";
 import { request } from "undici";
 
 const HOMEBRIDGE_PORT = 51828;
-const STORAGE_PATH = path.join(__dirname, "test-storage-jest");
+const STORAGE_PATH = path.join(__dirname, "test-storage-vitest");
 const CONFIG_PATH = path.join(STORAGE_PATH, "config.json");
 
 describe("Pihole Plugin E2E with Docker", () => {
@@ -144,7 +145,7 @@ describe("Pihole Plugin E2E with Docker", () => {
 		// Setup Homebridge Config with 5 accessories
 		const config = {
 			bridge: {
-				name: "Homebridge Pihole Jest",
+				name: "Homebridge Pihole Vitest",
 				username: "CC:22:3D:E3:CE:36",
 				port: HOMEBRIDGE_PORT,
 				pin: "031-45-154",
@@ -199,7 +200,7 @@ describe("Pihole Plugin E2E with Docker", () => {
 
 		// Initialize Homebridge
 		console.log("Starting Homebridge...");
-		const hbBin = path.resolve(require.resolve("homebridge"), "../../bin/homebridge");
+		const hbBin = path.resolve(require.resolve("homebridge"), "../../bin/homebridge.js");
 
 		hbProcess = spawn(
 			process.execPath,
@@ -309,7 +310,7 @@ describe("Pihole Plugin E2E with Docker", () => {
 
 			status = await getPiholeStatus();
 			expect(status.blocking).toBe("enabled");
-		}, 15000); // Increase timeout for this test
+		});
 	});
 
 	describe("Persist Session", () => {

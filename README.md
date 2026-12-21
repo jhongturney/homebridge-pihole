@@ -45,3 +45,7 @@ This error occurs when the maximum number of Pi-hole API sessions is reached. By
 1. Enable `persistSession` in the configuration.
 2. Delete old sessions that are not expired (from Pi-hole `/admin/settings/api` page remove session with userAgent `homebridge-pihole`).
 3. Increase the `webserver.api.max_session` Pi-hole setting.
+
+## Development
+
+Use a current Node 22 patch (22.22.1 or later), Node 24 or Node 26 for development. The installed plugin still supports Node 22.12+. Run `npm ci`, `npm run check:deps`, `npm run lint` and `npm run build`. Run `npm run test:unit` and `npm run test:compat` without hardware. The full `npm test` also runs the Pi-hole integration tests and requires a running Docker daemon.

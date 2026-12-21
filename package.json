@@ -8,16 +8,17 @@
 		"build": "npm run clean && tsc",
 		"clean": "rm -rf ./dist",
 		"postpublish": "npm run clean",
-		"test": "npm run test:jest && npm run test:e2e",
-		"test:jest": "jest --config jest.config.js",
-		"test:e2e": "jest --config jest.e2e.config.js --forceExit",
+		"test": "npm run build && npm run test:unit && npm run test:compat && npm run test:e2e",
+		"test:e2e": "vitest run e2e --testTimeout 120000 --hookTimeout 120000",
 		"prettify": "prettier --write 'src/*.{js,ts}' '*.json'",
-		"lint": "eslint 'src/*.{js,ts}'",
+		"lint": "eslint 'src/**/*.ts' --max-warnings 0",
 		"husky:precommit": "lint-staged",
 		"watch": "tsc --watch",
 		"hooks": "husky",
 		"test:compat": "node --test compatibility.cjs",
-		"prepack": "npm run build"
+		"prepack": "npm run build",
+		"test:unit": "vitest run src",
+		"check:deps": "node scripts/check-dependencies.cjs"
 	},
 	"repository": {
 		"type": "git",
@@ -40,19 +41,17 @@
 		"homebridge": "^2.5.0"
 	},
 	"devDependencies": {
-		"@types/jest": "^30.0.0",
+		"@eslint/js": "^10.0.1",
 		"@types/node": "^22.20.8",
-		"@typescript-eslint/eslint-plugin": "^8.24.1",
-		"@typescript-eslint/parser": "^8.24.1",
-		"eslint": "^8.57.1",
+		"eslint": "^10.17.0",
 		"homebridge": "^2.5.1",
 		"husky": "^9.1.7",
-		"jest": "^30.2.0",
 		"lint-staged": "^15.4.1",
 		"prettier": "^3.5.2",
-		"testcontainers": "^11.11.0",
-		"ts-jest": "^29.4.6",
-		"typescript": "^5"
+		"testcontainers": "^12.2.3",
+		"typescript": "^5.9.3",
+		"typescript-eslint": "^8.76.0",
+		"vitest": "^5.1.2"
 	},
 	"lint-staged": {
 		"src/*.{js,ts}": [

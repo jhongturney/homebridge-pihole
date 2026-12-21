@@ -68,3 +68,5 @@ typings/
 
 dist
 e2e/test-storage-jest
+
+e2e/test-storage-vitest
